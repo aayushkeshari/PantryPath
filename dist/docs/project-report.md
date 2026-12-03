@@ -4,211 +4,160 @@
 
 **UI Project 3 · Aayush Keshari · Individual project**
 
-PantryPath is a publicly hosted, interactive web prototype that helps college students explore food assistance and prepare for a visit. Its central scenario is: “I need groceries this week, don’t have a car, and want to know where I can go and what I need to bring.” The initial geographical context is the University of Cincinnati and nearby neighborhoods.
+PantryPath helps students and neighbors find food and community support across Cincinnati, compare requirements, and prepare a personal visit or contact plan. Aayush is working alone, as discussed with the instructor after class. The central scenario is: “I need groceries this week, don’t have a car, and want to know where I can go and what I need to bring.”
 
-The completed prototype supports a continuous journey: find relevant food support, compare options, inspect access requirements, save a place, choose a suitable visit time, and manage a personal checklist. It is usable without registration and stores personal plans only in the browser.
+The working interface covers search, combined filters, comparison, source inspection, provider contact and directions, saved resources, date validation and editable checklists. No account is required. Personal information remains in browser storage.
 
-**Prototype:** [Open PantryPath](https://aayushkeshari.github.io/PantryPath/)
+**Public prototype:** [Open PantryPath](https://aayushkeshari.github.io/PantryPath/). **Repository:** [Source and revision history](https://github.com/aayushkeshari/PantryPath).
 
-**Scope:** The eight resource listings are fictional examples. This is an interface evaluation artifact, not a live service directory, food-reservation system, or verified referral service.
+The original eight sample listings have been replaced by **116 sourced resource and program records**. These include food pantries, soup kitchens, community meals, mobile distributions, home-delivered meals, community freezers, community support and regional directories. Some providers have separate records for distinct services. Coverage concentrates on Cincinnati and Hamilton County, with selected nearby programs; it is not a claim to include every service or confirm live availability.
 
 ## Why this problem matters
 
-Reliable access to food is a basic need. A student who is unsure where to obtain groceries may also be juggling classes, employment, transportation, and limited time. An unsuccessful trip can consume time and effort even when assistance exists.
+Food is a basic need. Students may be balancing classes, work, transport and limited money while trying to find assistance. Information scattered across different websites can make it harder to understand where to go, whether a service fits, and what to bring. A wasted trip can cost time and effort even when food support exists.
 
-The U.S. Government Accountability Office estimated that 23% of college students, about 3.8 million, experienced food insecurity in 2020. Its report was published in 2024; the statistic describes 2020 rather than the present year. This provides evidence that the underlying problem is significant, but it does not establish how often a particular interface barrier occurs at UC. [Source: GAO-24-107074](https://www.gao.gov/products/gao-24-107074).
+The U.S. Government Accountability Office estimated that 23% of college students, about 3.8 million, experienced food insecurity in 2020. Its report was published in 2024: this is historical evidence, not a current Cincinnati prevalence estimate. [GAO-24-107074](https://www.gao.gov/products/gao-24-107074).
 
-The project relates to [UN Sustainable Development Goal 2: Zero Hunger](https://sdgs.un.org/goals/goal2). Its proposed contribution is modest: help a person identify a suitable option and understand the next step. An interface alone cannot supply food, remove eligibility restrictions, expand pantry hours, or solve the financial causes of food insecurity.
+The project connects to [UN Sustainable Development Goal 2: Zero Hunger](https://sdgs.un.org/goals/goal2). Its proposed contribution is to reduce the effort of finding suitable assistance. An interface cannot create food supplies, remove eligibility restrictions or solve the financial causes of food insecurity. No reduction in hunger has been measured.
 
 ## Target users and design hypothesis
 
-The primary audience is college students near UC who want to understand local food-support options. Relevant situational constraints include limited travel time, walking or public transit, an unfamiliar assistance process, missing documents, and a need for step-free access. These constraints informed the design; they were not established through participant interviews in this implementation session.
+The original audience is UC students; the real-resource expansion also serves Cincinnati neighbors. Constraints include no car, unfamiliar support processes, limited time, missing documents and mobility needs. These are design scenarios, not findings from interviews conducted for this project.
 
-An illustrative scenario persona is a student with an afternoon class, no car, and a reusable backpack. They need groceries, want a place within walking distance, and want to know whether ID is required. This is a design scenario, not a real participant or a research finding.
+**Design hypothesis:** Presenting requirements, actual source links, published hours and preparation steps together will help people identify appropriate options and understand their next step. A future study can measure task completion, misunderstanding and perceived ease. The interface shows unknown information honestly rather than interpreting a missing requirement as “not required.”
 
-**Design hypothesis:** Presenting hours, access requirements, transportation estimates, and preparation steps together will reduce the effort of identifying an appropriate resource and planning a visit. A future participant study can test task completion, misunderstanding, and perceived ease. Reduction in hunger itself has not been measured.
+Directions open the listed address in an external map, where the user can choose an origin and transport mode. The project does not invent walking distances, bus routes or travel times.
 
 ## Design exploration and sketches
 
-Three alternatives were considered and documented alongside implementation. These sketches illustrate the design choices; they are not evidence of earlier participant research.
+Three alternatives were documented alongside implementation. These sketches explain design choices; they are not evidence of earlier participant research.
 
-| Alternative | Strength | Tradeoff | Decision |
+| Alternative | Benefit | Tradeoff | Decision |
 | --- | --- | --- | --- |
-| Map-first directory | Makes geographic relationships visible | Consumes mobile space; still requires opening markers to see requirements; would need reliable geospatial data | Not selected for this prototype |
-| Conversational question flow | Can guide an unfamiliar user one question at a time | Hides alternatives and makes it slower to change several constraints or compare answers | Not selected |
-| Search and consistent cards | Keeps options visible; supports rapid filtering and comparisons | Needs a clear hierarchy to avoid information overload | Selected |
+| Map-first directory | Shows geographic relationships | Requires reliable geospatial data; markers hide access requirements | Offer external directions from real addresses |
+| Guided question flow | Provides one decision at a time | Makes revisiting constraints and comparing alternatives harder | Keep clear guidance alongside direct controls |
+| Search and consistent cards | Makes options and differences visible | Needs careful hierarchy as the directory grows | Selected; show 18 cards at a time with a load-more control |
 
 ![Design alternatives: map, guided questions, and the selected resource-card layout](design-alternatives.svg)
 
-The selected wireframe separates navigation from the task area. The search and filters come before resource cards. Each card uses the same order: service type, neighborhood and distance, name, description, hours, requirements, and actions. Detailed schedules and preparation instructions appear in a dialog. A dedicated visit page keeps the checklist visible after a plan is saved.
+The selected layout separates navigation from the current task. Search and filters precede consistent resource cards. Detail dialogs reveal eligibility, contact links, source provenance and upcoming service dates. A separate visit page keeps preparation checklists together.
 
 ![Wireframes for finding food, reviewing a resource, and preparing a visit](wireframes.svg)
 
-The visual direction uses forest green for primary actions, a light neutral canvas, and soft category colors. Supportive copy avoids asking users to justify why they need assistance. Decorative grocery icons distinguish services, while visible text labels carry the meaning. The initial concept was refined after actual desktop and mobile inspection, as recorded in the iteration log below.
+Forest green marks primary actions against a light neutral canvas. Soft category colors and grocery illustrations support recognition; text labels carry meaning. Supportive language avoids asking people to justify needing assistance.
 
 ## How the interface works
 
-### Find food
+### Find and filter
 
-The first screen introduces the purpose, then provides a search field and service selector. Search matches names, neighborhoods, service types, and listed foods. Filters combine rather than replace each other: a user can request groceries, no ID requirement, step-free access, and a distance within one mile. Expanded controls add a weekday and arrival time. “Open now” uses Cincinnati time, not the computer’s local time zone. Results can be ordered by distance or alphabetically.
+Search matches organization names, neighborhoods, ZIP codes, services and listed foods. Multiple search words can match different fields. Six service categories separate groceries, prepared meals, distributions, delivery, community support and referral directories. Filters intersect. “No ID required” and “Accessible route listed” include only records with explicit supporting information.
 
-The result count updates immediately. A search with no matches presents a clear explanation and a “Clear all filters” action. Distances and walking times are explicitly illustrative; the product does not request geolocation or promise live travel directions.
+![The real-resource directory with service filters and source-linked cards](screenshots/01-find.jpg)
 
-![Find food screen](screenshots/01-find.jpg)
+The optional area and visit-date controls use actual dates. Monthly rules, last-weekday schedules, seasonal shopping cutoffs and published holiday exceptions are applied. “Scheduled now” uses Cincinnati time and excludes appointment-only or unconfirmed listings. It means a published interval includes this time; it does not confirm opening, stock or admission. Missing intervals are excluded from time filters. Schedules expire from time matching after their review window.
 
-![Two matching resources after combining grocery, access, and distance filters](screenshots/02-filters.jpg)
+![Combined filters narrow the list using explicitly published information](screenshots/02-filters.jpg)
 
-### Compare options
+### Compare and confirm
 
-Each resource card includes a comparison checkbox. The comparison tray records up to three selected places. A fourth selection is rejected with an explanatory message. Comparison becomes available after two selections. The dialog uses a table with row and column headers so that the same facts can be scanned across resources. On narrow screens, the table scrolls within its own region.
+Select two or three resources to see addresses, audience, documents, accessible routes, appointment rules, current-day published hours and source level together. This supports recognition instead of remembering details across screens.
 
-![Side-by-side resource comparison](screenshots/03-compare.jpg)
+![Comparison shows real requirements and makes unknown information visible](screenshots/03-compare.jpg)
 
-### Understand a resource
+A resource detail dialog contains phone or email links where sourced, its provider or directory page, external directions for an unambiguous address, eligibility, preparation instructions, access information, and source links with review dates. Directory-only leads have a prominent confirmation notice. Phone-only services and partner networks do not receive misleading pickup directions.
 
-The detail dialog explains who can visit, what to bring, the kinds of food offered, access conditions, travel estimates, and the arrival process. A full weekly schedule includes closures and, where present, split opening hours. Sample update dates expose the concept of information freshness without pretending that a real provider verified the entry. An older record demonstrates why information may need to be checked again.
-
-The dialog identifies the listing as fictional. Official UC and Freestore Foodbank links are provided separately for real assistance. The sample directory does not invent contact numbers, exact street addresses, testimonials, ratings, or claims of stock availability.
-
-![Resource details and weekly hours](screenshots/04-details.jpg)
+![CAIN details show provider contact, access instructions and original sources](screenshots/04-details.jpg)
 
 ### Plan and prepare
 
-“Plan a visit” proposes the next suitable opening and lets the user change the date, time, and optional note. The form rejects past dates, impossible dates, closed times, and duplicate resource/date/time combinations. A valid plan appears in My visits with an initial preparation checklist. The user can add items, remove items, mark them complete, and edit the visit details.
+A plan is a personal reminder. It does not contact the provider, book an appointment or reserve food. Complete published intervals support an opening-time suggestion. Unknown hours and appointment-only services require confirmation. Users can choose a reminder time, add notes and edit their checklist.
 
-The interface repeatedly distinguishes a personal plan from an appointment or food reservation. Changes persist in the same browser. A calendar export labels the event as a practice visit and specifies the America/New_York time zone. The user can print a plan. Removing a plan or checklist item provides an Undo action.
+![The personal-plan form explains confirmation and appointment limits](screenshots/05-plan.jpg)
 
-![Visit plan form](screenshots/05-plan.jpg)
+Invalid dates, past times and times outside a complete published schedule produce actionable feedback. A known closure is different from an unknown schedule: unknown hours permit a contact reminder, clearly described as unconfirmed. Duplicate plans for the same provider, date and time are rejected.
 
-![Error feedback after choosing a closed arrival time](screenshots/06-validation.jpg)
+![An arrival outside published service hours produces a specific correction message](screenshots/06-validation.jpg)
 
-![Saved visit and editable checklist](screenshots/07-checklist.jpg)
+My visits supports checklist completion, adding/removing tasks, notes, time editing, calendar export, printing and undoing removal. Saved places provides a reusable shortlist. Both persist in the current browser.
 
-### Keep useful resources and manage information
+![The saved plan contains editable preparation steps and progress](screenshots/07-checklist.jpg)
 
-The heart control saves a place. Saved places has a dedicated empty state and a consistent card layout. Removing a saved place can be undone. “Flag outdated information” collects a category and note; in this prototype, it records that issue locally and clearly says that nothing is sent to a provider. Users can export all local data or clear it after a confirmation. There is no server-side moderation queue.
+![Saved places retains real resources for later review](screenshots/08-saved.jpg)
 
-![Saved resources](screenshots/08-saved.jpg)
+### Guidance and corrections
+
+The guide links to 211, Freestore Foodbank's regional map, Hamilton County, the library, CPS and upcoming distributions. These maintained resources extend the catalogue's coverage. Each listing can open a prefilled GitHub correction form; the user submits it themselves. A separate private issue note remains local and is not sent anywhere.
+
+![Guidance provides broader directories and explains data limitations](screenshots/09-help.jpg)
 
 ## Design principles and accessibility
 
-| Principle | Concrete implementation | Intended benefit |
+| Principle | Implementation | Purpose |
 | --- | --- | --- |
-| Visibility of system status | Immediate result counts, pressed filter states, saved counts, checklist progress, and confirmations | Make current state and action results visible |
-| Recognition over recall | Consistent cards and a comparison table | Reduce the need to remember facts from several resources |
-| Progressive disclosure | Optional distance/time controls and resource detail dialogs | Keep the first screen manageable while retaining detail |
-| Match with everyday language | “What to bring,” “My visits,” and “No ID needed” | Explain tasks without administrative terminology |
-| Error prevention | Opening-hour validation, duplicate prevention, and confirmation before clearing data | Catch mistakes before data is lost or a plan becomes misleading |
-| User control and recovery | Clear filters, cancel dialogs, edit plans, and undo removals | Let users correct choices without starting over |
-| Consistency | Repeated field order, action styles, spacing, and icon/text pairings | Support scanning and transfer learning between screens |
-| Accessibility | Semantic landmarks, labels, native controls, keyboard focus outlines, dialog semantics, live status, reduced-motion styles, and responsive layout | Support varied input methods and reading needs |
+| Clear hierarchy | Search, filters, summary and repeated cards | Make the next action easy to locate |
+| Visibility of status | Result counts, filter states, save counts, checklist progress and confirmations | Explain what changed |
+| Recognition over recall | Consistent cards and comparison rows | Reduce memory demands |
+| Progressive disclosure | Optional date filters and detail dialogs | Keep the initial view manageable |
+| Error prevention | Date-aware validation, explicit unknowns and appointment notices | Avoid unsupported assumptions about a visit |
+| User control | Reset, editable plans, undo, export and deletion | Support correction and recovery |
+| Accessible interaction | Semantic headings, labeled form controls, native dialogs, focus styles, keyboard controls and reduced-motion CSS | Support multiple ways of using the interface |
+| Transparency | Original sources, source dates and clear local-note wording | Make information and action limits visible |
 
-Text and icons accompany state colors. Resource-card body text was increased to 16px, with task labels generally at least 14px. Core contrast samples were calculated: white on the primary green button is 7.95:1; main text on the page background is 11.67:1; secondary task text on white is 5.86:1; the hero heading is 9.35:1. These are selected color-pair checks, not a complete WCAG certification.
+At a 390-pixel viewport, the layout uses one column and keeps the four main navigation tabs available. Comparison tables scroll within their container. Desktop and mobile browser inspection are development checks; a comprehensive screen-reader or WCAG audit has not been completed.
 
-The responsive design was inspected in a 390px-wide iframe viewport in the browser. No page-level horizontal overflow was observed on the finder or visit screen. The original mobile navigation required sideways scrolling; it was revised to show all four main tabs. Keyboard inspection verified focus entering the dialog and Escape closing it. Full screen-reader, high-zoom, cross-browser, and physical-device audits have not been completed.
+![The directory at a 390-pixel mobile viewport](screenshots/10-mobile.jpg)
 
-![Mobile finder at a 390-pixel viewport](screenshots/10-mobile.jpg)
-
-![Mobile visit checklist at a 390-pixel viewport](screenshots/11-mobile-plan.jpg)
-
-## Implementation
-
-PantryPath uses HTML, CSS, and browser-native JavaScript modules. No account, framework runtime, API key, analytics service, or backend is needed. The static implementation supports inexpensive public hosting and avoids sending personal planning notes to a server.
-
-`data.js` contains the sample resources. `model.js` separates filtering, schedule checks, date handling, persistence validation, and calendar formatting from rendering. `app.js` renders the views and handles interactions. `styles.css` contains desktop/mobile layouts, focus treatment, reduced-motion behavior, and print rules. Hash-based navigation supports browser Back and Forward without server route configuration.
-
-The browser store validates incoming data and ignores invalid resource references. Rendering escapes user-entered note text. A blocked or unavailable local store triggers a message explaining that changes are session-only. Local data is not encrypted and should not contain sensitive information on a shared device. A download is an export, not an automatic cloud backup.
-
-## Testing and evaluation
-
-Evaluation completed in this implementation session consists of executable logic tests and an AI-operated browser walkthrough of the real application. It is not a human usability study. No participant quotes, task timings, satisfaction scores, or impact measurements were fabricated.
-
-**Automated logic suite: 18 tests passed, 0 failed.** Run `npm test` from the source directory to reproduce it. Syntax checks for all three JavaScript modules also passed.
-
-| Test area | Evidence / observed result |
-| --- | --- |
-| Opening-hour boundaries | Opening time accepted, closing time excluded; lunch closure handled |
-| Combined constraints | Type, access, distance, weekday, and time filters intersect correctly |
-| Search and sorting | Case/whitespace-tolerant search; numeric distance and alphabetical ordering |
-| Empty results | Unmatched search returns an empty list and the browser shows a recovery action |
-| Local time | UTC date boundary and daylight-saving season converted to Cincinnati time |
-| Visit validation | Past dates, impossible dates, malformed times, and closed hours rejected |
-| Next opening | Closed days and year boundaries handled |
-| Persistence | Malformed JSON safely defaults; valid checklist completion retained |
-| Calendar | Practice label, timezone field, escaping, and calendar structure verified |
-
-| Browser task | Actual observation |
-| --- | --- |
-| Search “Clifton” | One matching resource displayed |
-| Search an unmatched string | Zero results and a clear-filters recovery action displayed |
-| Groceries + no ID + step-free + within one mile | Clifton Community Pantry and Corryville Weekend Pantry displayed |
-| Compare those two resources | Side-by-side requirements and schedule table opened |
-| Attempt a fourth comparison | Selection stayed at three; the interface explained the limit |
-| Inspect details | Requirements, access description, schedule, and fictional-data note rendered |
-| Attempt arrival at 11 pm | Form rejected the time and displayed the resource’s opening interval |
-| Save a valid plan | My visits showed the selected resource, date, and note |
-| Add and complete checklist items | Progress changed to 1 of 4; added item appeared |
-| Reload | Plan, note, checklist item, and completion state remained |
-| Save a place | Saved places showed the selected resource |
-| Edit and remove a plan | Arrival time changed to 1 pm; deleting showed the empty state; Undo restored it |
-| Export calendar / local data | Both actions produced browser downloads |
-| Flag outdated information | Confirmation stated that the note was local and no provider was contacted |
-| Keyboard dialog | Focus moved inside; Escape closed the dialog |
-| 390px responsive views | Finder and visit page had 390px client/scroll widths; no page overflow observed |
-
-The evidence supports that the tested interactions work in the inspected environment. It does not demonstrate that people will find the interface easy, that provider information is accurate, or that the app reduces food insecurity.
-
-## Iteration log
-
-| Stage | Observation | Change | Verification |
-| --- | --- | --- | --- |
-| Core implementation | Resource and plan behavior needed edge-case coverage | Separated the domain helpers and added schedule, filter, persistence, and calendar tests | All 18 tests passed |
-| Desktop inspection | Several card descriptions and task labels were too small | Increased body copy and task-label sizes; strengthened secondary text colors | Inspected the updated resource/detail captures and calculated key contrast pairs |
-| Mobile inspection | Horizontal navigation hid later tabs | Replaced the mobile navigation strip with four visible columns | Re-inspected the 390px preview |
-| Planning walkthrough | Closed times could create unsuccessful journeys without validation | Kept interval validation and explicit opening-hours error feedback | A real 11 pm form submission was rejected; a noon plan saved |
-| Transparency review | Fictional support listings could be mistaken for real referrals | Added sample-data labeling, personal-plan wording, local-report feedback, and separate official links | Verified visible labels and report confirmation |
-
-## Participant study prepared for follow-up
-
-A small study with three to five classmates would test whether users can complete the intended journey. It has **not** been conducted. The supplied [study protocol and blank recording sheet](usability-study.md) include fictional task scenarios, consent language, anonymous note fields, ease ratings, and questions about the difference between a plan and a reservation.
-
-The study should measure completion without assistance, points of confusion, and whether participants understand the data limitations. After real sessions, document the observed problems, revise the interface, and repeat affected tasks. Avoid asking classmates to disclose their own food insecurity or eligibility information.
+![A visit checklist at a 390-pixel mobile viewport](screenshots/11-mobile-plan.jpg)
 
 ## Data provenance and limitations
 
-All eight directory records were authored as believable interaction examples: Campus Cupboard, Clifton Community Pantry, Corryville Weekend Pantry, Avondale Fresh Table, Walnut Hills Neighborhood Kitchen, Northside Sharing Shelf, West End Choice Market, and Over-the-Rhine Community Supper. Any resemblance to a real service is incidental. Real neighborhood names provide context; all provider details and update dates remain sample data.
+**Sources reviewed online: December 2, 2026.** Every record includes source URLs and this review date. “Reviewed online” does not mean the organization verified the information by telephone. Directory-only leads keep unknown hours, documents and accessibility fields instead of invented values.
 
-The sample data covers different opening days, split hours, ID requirements, access barriers, food types, and record ages to exercise the interface. It is not presented as scraped or verified information. There are no actual pantry integrations, live inventory checks, appointments, delivered issue reports, or travel routes. A deployable real directory would need provider consent, verified records, a maintenance workflow, current accessibility details, privacy controls, and collaboration with people who use food assistance.
+The initial inventory uses Hamilton County Public Health's [Food Pantries & Meals by ZIP Code](https://513relief.org/wp-content/uploads/2025/11/Food-Pantries-by-Zip-Code_-003.pdf), dated October 30, 2025. Additional leads come from the [public library guide](https://chpl.org/services/community-resources-guide/), [CPS food resources](https://www.cps-k12.org/our-community/food-resources), and the [community pantry directory linked by UC](https://www.ourcommunityresources.org/food-pantries). Direct provider websites take priority when they disagree with older directories.
 
-Official UC and Freestore links are separate, outbound referrals. Visitors should consult those providers for current service information. The prototype does not determine benefit eligibility or provide dietary safety advice.
+**Full evidence:** [Download the source catalogue](resource-sources.json). **Research decisions:** [Coverage and conflict log](https://github.com/aayushkeshari/PantryPath/blob/main/research/coverage.md).
 
-## AI usage disclosure and authorship
+Examples of corrections include The Caring Place's Montgomery Road address, SEM's Beechmont address and appointment requirement, LIFE's current Loveland Madeira Road address, and Tikkun Farm's Hilltop Plaza line-number process. UC's current and legacy pages disagree about Thursday opening, so the later opening is used and the conflict is shown. Its December special hours and winter closure are represented separately. CAIN's last-admission cutoff is distinguished from closing time. La Soupe is a partner network rather than a walk-in free-food site. The fourth Cincy Freeze & Feed site at Winton Hills is included from the current program list.
 
-Aayush Keshari is the individual student project owner; there are no student teammates. OpenAI ChatGPT/Codex provided extensive assistance: developing the PantryPath concept, researching the cited background, writing the HTML/CSS/JavaScript, creating fictional sample data and design illustrations, writing tests, operating the browser for checks and screenshots, drafting documentation, and assembling the captioned demo video.
+Twenty-seven records have complete published interval schedules suitable for date filtering. Others have incomplete, varying, appointment-based or unconfirmed hours. A meal start time without an end time is not converted into a made-up interval. Monthly recurrences do not become every-week service. Office, donation and retail hours are not treated as food distribution hours. Known exceptions cannot account for every holiday, weather closure or capacity limit.
 
-The AI-generated code was checked through the automated suite and the browser interactions described above. Those checks are actual development evidence, not an assertion of independent student testing. The student’s own review, code changes, live presentation, and any participant sessions have not been documented in this session. Before submission, the student should inspect the implementation, be able to explain it, and update this disclosure with the work they actually perform. The assignment’s previous-project template was not supplied; this report covers the requested problem, interface, screenshots, video, evaluation, and AI-use categories without claiming to reproduce unknown headings.
+There is no live feed, stock information, guaranteed food availability, automatic eligibility decision or verified transport estimate. Food items vary. People should check the original source and contact the provider before travelling. Regional directories and 211 can identify options beyond this catalogue.
 
-The demo uses actual browser captures of the working prototype, assembled into a captioned walkthrough. It does not show human participants or fabricated outcomes. The script is available for an optional student-recorded narration.
+The sample directory was replaced with a new browser-storage version. Old sample plans are kept separately for export and are never reassigned to real organizations. New plans, saved resources and private issue notes remain local. Clearing saved data removes both the current data and any earlier sample data. External provider and map links follow those sites' privacy practices.
 
-## Rubric and requirement checklist
+## Implementation and development evaluation
 
-| Requirement | Project evidence | Status |
+The application uses static HTML, CSS and JavaScript modules, with no runtime package dependencies. Hash navigation and relative assets allow GitHub Pages hosting under the repository path. The catalogue is reproducibly generated from a Python source file into JavaScript and public JSON. GitHub Actions runs checks before deployment.
+
+**Automated checks:** JavaScript syntax checking and 30 passing regression tests. These cover catalogue provenance and consistency; valid intervals; inclusive opening and exclusive cutoff boundaries; split schedules; last-Friday/Saturday rules; third-Thursday closures; seasonal exclusions; holiday exceptions; expiry; unknown versus closed states; strict access filters; multiword search; appointment exclusion; source sorting; Cincinnati time zones; date validation; next visits; storage recovery; and calendar content.
+
+**Browser checks:** Search/filter recovery, comparisons, source/contact/directions links, plan error feedback, saving and editing a checklist, persistence across reload, saved resources, and mobile layout were exercised during development. Screenshots in this report and the video show actual interface states. These checks establish observed implementation behavior, not participant usability or real-world food access outcomes.
+
+| Iteration | Observed issue or new requirement | Change |
 | --- | --- | --- |
-| Select and articulate a significant problem | Food-insecurity explanation, historical GAO evidence, SDG 2 connection | Included |
-| Explain potential impact of the UI | Specific information and preparation barriers, testable hypothesis, limits on impact claims | Included |
-| Develop an interactive prototype | Search, filtering, comparison, details, saved places, plans, checklists, exports | Implemented |
-| Serve it publicly on the web | Live prototype link at the start of the report | Public deployment verified at delivery |
-| Showcase interesting features | Complete find–compare–plan journey and error/recovery states | Included |
-| Apply usability principles | Principle mapping, responsive views, keyboard and contrast checks | Included; accessibility audit is partial |
-| Document with text and screenshots | Walkthrough and captured desktop/mobile screens | Included |
-| Include a demo video | Captioned video and transcript | Included |
-| Disclose AI use | Explicit description of AI assistance and unperformed student/participant work | Included |
-| Use the exact prior-project format | No prior template was supplied | Requires comparison with the instructor’s earlier template |
-| Conduct the suggested 3–5-person study | Protocol and blank notes sheet | Prepared; real participant sessions remain to be done |
+| Initial interface | Four main mobile tabs did not all remain available | Revised compact navigation |
+| Local persistence | Storage can be unavailable or corrupted | Safe normalization and session-only feedback |
+| Real-resource expansion | Invented distances, dietary assumptions and weekly demo schedules could not support actual services | Replaced sample records with sourced facts, unknown states, source links and external directions |
+| Source review | Provider pages and older directories disagree | Prefer provider facts, expose remaining conflicts and retain provenance |
+| Scheduling | Monthly dates, closures, appointments and last-admission rules need distinct treatment | Added date-aware rules, expiry, confirmation reminders and regression tests |
+| Coverage | Large result sets and rotating services require clearer navigation | Added pagination, six service categories, ZIP/area search and maintained regional links |
 
-## Sources
+## Participant evaluation plan
 
-1. U.S. Government Accountability Office. *Supplemental Nutrition Assistance Program: Estimated Eligibility and Receipt among Food Insecure College Students.* GAO-24-107074, 2024, using 2020 data. https://www.gao.gov/products/gao-24-107074
-2. United Nations. *Sustainable Development Goal 2.* https://sdgs.un.org/goals/goal2
-3. University of Cincinnati. *Bearcats Pantry and Resource Center.* Official assistance link only; its data was not copied into the fictional directory. https://www.uc.edu/bcp.html
-4. Freestore Foodbank. Official assistance link only. https://freestorefoodbank.org/
+**No human participant sessions or outcomes have been recorded.** A ready-to-use [study kit](usability-study.md) includes tasks, consent wording, anonymous observation tables and closing questions. Invite three to five classmates, avoid asking about their personal food insecurity, and ask them to think aloud as they find a resource, inspect a source, compare requirements, save a plan and distinguish unknown from closed hours.
+
+Record actual completion, confusion, hints and feedback. Revise the interface from observations and repeat affected tasks. A small convenience sample can identify usability issues; it cannot establish reduced hunger. Do not replace missing evidence with invented participant quotes or success rates.
+
+## Demo and deliverables
+
+The [three-minute video](demo.mp4) uses actual screenshots of the working interface, with burned-in captions and a matching [caption file](demo.vtt). It is a guided capture-based walkthrough, not a continuous recording. It has no audio; the [transcript and narration script](demo-transcript.md) can support a student-recorded voiceover.
+
+The public site includes the prototype, this report, screenshots, design diagrams, video, transcript, study kit, source catalogue and [source download](PantryPath-source.zip). The repository contains source, tests, generation scripts, research notes and the deployment workflow.
+
+## AI assistance and reflection
+
+OpenAI ChatGPT/Codex assisted with concept development, design alternatives, interface copy, implementation, public-source research, source reconciliation, tests, browser checks, screenshots, documentation and video assembly. The earlier version used sample data; this version replaces it with linked real resources and makes uncertainty visible. Generated summaries still need periodic human review against providers' current information.
+
+The student should review the application and source material, run the participant study if required, and describe their actual review, changes and findings in the final class submission. Student review and participant testing are not represented as completed without evidence. No invented interviews, testimonials or impact measurements are included.
+
+The main design lesson is that useful food-support information must communicate uncertainty as well as facts. A result count and a working visit planner are insufficient if they make a stale address, unknown appointment rule or recurring date look certain. The next development priorities are provider-maintained updates, a documented review cadence and actual usability sessions.

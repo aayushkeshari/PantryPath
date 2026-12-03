@@ -1,98 +1,69 @@
 # PantryPath
 
-A responsive food-support finder and personal visit planner for college students around the University of Cincinnati.
+Food and community support across Cincinnati. UI Project 3 by **Aayush Keshari**, working individually.
 
-**UI Project 3 · Aayush Keshari · Individual project**
+**Live site:** https://aayushkeshari.github.io/PantryPath/
 
-Live prototype: https://aayushkeshari.github.io/PantryPath/
+**Documentation:** https://aayushkeshari.github.io/PantryPath/project.html
 
-Documentation: https://aayushkeshari.github.io/PantryPath/project.html
+[Demo video](https://aayushkeshari.github.io/PantryPath/docs/demo.mp4) · [Transcript](https://aayushkeshari.github.io/PantryPath/docs/demo-transcript.md) · [Study kit](https://aayushkeshari.github.io/PantryPath/docs/usability-study.md) · [Source catalogue](https://aayushkeshari.github.io/PantryPath/docs/resource-sources.json) · [Source download](https://aayushkeshari.github.io/PantryPath/docs/PantryPath-source.zip)
 
-[Project report](https://aayushkeshari.github.io/PantryPath/project.html) · [Demo video](https://aayushkeshari.github.io/PantryPath/docs/demo.mp4) · [Narration script](https://aayushkeshari.github.io/PantryPath/docs/demo-transcript.md) · [Study kit](https://aayushkeshari.github.io/PantryPath/docs/usability-study.md) · [Source download](https://aayushkeshari.github.io/PantryPath/docs/PantryPath-source.zip)
+## Real Cincinnati resources
 
-![PantryPath desktop interface](dist/docs/screenshots/01-find.jpg)
+The original eight sample listings have been replaced with **116 sourced service and directory records**: food pantries, soup kitchens and community meals, mobile distributions, meal delivery, community freezers, basic-needs support, and regional directories. Coverage focuses on Cincinnati and Hamilton County, with selected nearby services such as IPM and LIFE. Some organizations have separate records for materially different services.
 
-## Problem
+This is a broad, curated directory, not an exhaustive inventory or a live availability feed. Sources were reviewed online on **December 2, 2026**. Every listing links to its evidence. Current provider pages take priority over older directories; directory-only leads remain explicitly unconfirmed. No phone verification, food availability, transport estimates, accessibility facts, or participant research has been invented.
 
-Food insecurity can interrupt a student's daily life and ability to study. GAO's 2024 report estimates that 23% of college students (3.8 million) experienced food insecurity in 2020. PantryPath explores one limited part of this problem: reducing the work of finding an appropriate resource and preparing for a visit. It connects to UN Sustainable Development Goal 2, Zero Hunger.
+The inventory draws on Hamilton County Public Health / 513Relief, the public library, CPS, the community pantry directory linked by UC, and direct provider pages. See [coverage and conflicts](research/coverage.md) and the complete [machine-readable source catalogue](dist/docs/resource-sources.json). Maintained regional directories and 211 are linked for additional services.
 
-## Implemented experience
+## Features
 
-- Search by name, neighborhood, food, or service type.
-- Combine distance, weekday, arrival time, open-now, no-ID, step-free, and vegetarian filters.
-- Sort by proximity to UC or name, with visible result counts and an empty-state recovery action.
-- Compare up to three resources in an accessible table.
-- Read each resource's requirements, access information, arrival process, weekly schedule, and sample update date.
-- Save and unsave resources with undo.
-- Create, edit, remove, and restore personal visit plans.
-- Reject past dates, invalid dates, times outside opening hours, and duplicate plans.
-- Customize persistent checklists and notes; export a calendar event or print a plan.
-- Record local issue notes, export local data, and clear it with an explicit confirmation.
-- Use the application without an account. Local changes persist only in that browser.
+- Search by organization, neighborhood, ZIP, service or listed food; filter by service and area.
+- Combine date/time filters with explicitly published no-ID or accessible-route information. Unknown facts do not satisfy these filters.
+- “Scheduled now” uses Cincinnati time and published intervals; it excludes appointment-only and unconfirmed schedules. It does not assert live opening or available food.
+- Date-aware monthly rules, holiday exceptions, seasonal shopping cutoffs, and schedule expiry prevent stale weekly schedules from recurring indefinitely.
+- Compare up to three resources, inspect eligibility and source links, call providers, and open directions for confirmed addresses.
+- Save resources and editable personal plans, customize checklists, export calendar events, print, and undo removal.
+- Unknown schedules support contact reminders. Plans never book appointments or reserve food.
+- Suggest a correction through a prefilled GitHub issue link, or keep a private issue note on the device.
+- Responsive layout, keyboard controls, visible focus states, local persistence, export and deletion. No account, analytics, geolocation or backend database.
 
-## Data and limitations
-
-All eight directory listings are **fictional sample resources**. Neighborhood names are real, but providers, schedules, requirements, update dates, distances, and travel times are scenario data. The interface identifies this and links separately to official UC Bearcats Pantry and Freestore Foodbank websites. No fictional phone numbers, street addresses, endorsements, ratings, testimonials, live availability, or provider verification claims are used.
-
-Plans do not book appointments or reserve food. Reports are saved locally, not transmitted. There is no account system, server database, real-time provider feed, or live directions. Do not use these listings to travel to a real service. See the documentation for the evaluation scope and AI disclosure.
+Old sample data remains in its separate browser-storage key and is available for export. It is never silently remapped to real providers. Clearing saved data also removes that earlier local data.
 
 ## Run locally
 
-No package installation or API key is required. Serve `dist/` with any static web server, for example:
+Requires Python 3 and Node.js for checks. The site itself has no build step or package dependencies.
 
-```sh
-python3 -m http.server 8080 --directory dist
+```bash
+python3 -m http.server 4173 --directory dist
 ```
 
-Open http://localhost:8080. Opening `index.html` directly as a file may block JavaScript modules; use a web server.
+Open http://localhost:4173. Run checks with:
 
-## Check
-
-Node.js with the built-in test runner is required for tests; there are no npm dependencies.
-
-```sh
+```bash
 npm run check
 npm test
 ```
 
-18 logic tests cover filtering, schedule boundaries, split hours, time-zone conversion, invalid dates, next available visits, storage normalization, and calendar export. The report records the actual browser checks separately. No participant study has been performed.
+Thirty regression tests cover source consistency, date-aware schedules, uncertain facts, search/filter intersections, time zones, validation, storage recovery and calendar exports. Browser walkthroughs are development checks, not human-participant evaluation. The study kit is intentionally blank.
 
-## Project files
+## Maintain and publish
 
-| Path | Purpose |
-| --- | --- |
-| `dist/index.html` | Application entry point |
-| `dist/app.js` | UI rendering, navigation, forms, and interaction handlers |
-| `dist/model.js` | Pure filtering, scheduling, persistence normalization, and calendar helpers |
-| `dist/data.js` | Fictional sample resources and separate official assistance links |
-| `dist/styles.css` | Responsive layout, visual design, focus states, reduced motion, print styles |
-| `dist/project.html` | Public project report, screenshots, video, and downloads |
-| `dist/docs/project-report.md` | Portable report source |
-| `dist/docs/demo.mp4` | Captioned walkthrough from actual browser captures |
-| `dist/docs/demo-transcript.md` | Video transcript and presentation script |
-| `dist/docs/usability-study.md` | Unfilled protocol for a real participant study |
-| `dist/docs/screenshots/` | Captures of the working interface |
-| `tests/model.test.mjs` | Executable automated tests |
+Edit `scripts/build-resources.py`, preserving supporting URLs, source dates and unknown values. Run `python3 scripts/build-resources.py` to regenerate the app catalogue and public JSON. Refresh service schedules at least every 90 days; UC's fall schedule has an earlier cutoff. Do not substitute office or donation hours for food-service hours. See [research/coverage.md](research/coverage.md).
 
-## Deployment
+GitHub Actions checks the source and publishes `dist/` to GitHub Pages on pushes to `main`. Hash routes and relative paths support the `/PantryPath/` project path. The report is `project.html`.
 
-GitHub Pages publishes the contents of `dist/` at `https://aayushkeshari.github.io/PantryPath/`. The documentation, screenshots, demo video, transcript, study kit, and source download are served from the same site. Relative asset paths and hash navigation support the `/PantryPath/` project path without a build step or route fallback. The documentation entry point is `project.html`.
+Documentation generators:
 
-## GitHub automation
+```bash
+python3 scripts/build-docs.py
+python3 scripts/design-diagrams.py
+python3 scripts/build-demo.py
+python3 scripts/package-source.py
+```
 
-The `Project checks` workflow runs JavaScript syntax checks and the 18 logic tests on pushes and pull requests. The `Publish PantryPath` workflow validates and deploys `dist/` to GitHub Pages when `main` is updated. In repository Settings → Pages, select **GitHub Actions** as the build source before running the deployment workflow. These workflows require no application secrets or API keys.
+The video generator uses FFmpeg and DejaVu Sans fonts; `PANTRYPATH_FONT_REGULAR` and `PANTRYPATH_FONT_BOLD` can override font paths. The included three-minute MP4 is a captioned walkthrough assembled from actual interface captures, with no audio. It is not a continuous screen recording.
 
-## Rebuild documentation and media
+## Project evidence and AI use
 
-The existing documentation and video are included; rebuilding is optional. With Python 3, run `python3 scripts/build-docs.py` to render the report, `python3 scripts/design-diagrams.py` to recreate the design SVGs, and `python3 scripts/package-source.py` to regenerate the source download. The video generator additionally requires FFmpeg and DejaVu Sans fonts. Override font paths with `PANTRYPATH_FONT_REGULAR` and `PANTRYPATH_FONT_BOLD` if needed, then run `python3 scripts/build-demo.py`.
-
-## AI use
-
-OpenAI ChatGPT/Codex assisted with concept development, interface design, sample-data creation, implementation, automated tests, browser walkthroughs, screenshots, documentation, and demo-video assembly. The named student has not yet independently reviewed or tested the generated deliverables in this recorded workflow. The final student submission should describe their actual review and modifications without claiming unperformed work. No human participant feedback or impact measurements were invented.
-
-## Sources
-
-- U.S. GAO, GAO-24-107074 (2024), reporting 2020 data: https://www.gao.gov/products/gao-24-107074
-- UN Sustainable Development Goal 2: https://sdgs.un.org/goals/goal2
-- UC Bearcats Pantry and Resource Center: https://www.uc.edu/bcp.html
-- Freestore Foodbank: https://freestorefoodbank.org/
+The report explains food insecurity, the design hypothesis, alternatives, interaction decisions, screenshots, technical checks, limitations and AI assistance. OpenAI ChatGPT/Codex assisted with research, design, implementation, tests, documentation, browser checks and video assembly. Student review or human usability sessions are not represented as completed without evidence. No measured reduction in hunger is claimed.

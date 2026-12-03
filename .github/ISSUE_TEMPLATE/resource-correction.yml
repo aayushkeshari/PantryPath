@@ -1,0 +1,28 @@
+name: Resource correction
+description: Suggest a public-source correction to a Cincinnati resource listing.
+title: 'Resource correction: '
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: 'Please include public information only. Do not post personal circumstances, identity documents, or private contact details. This does not contact the food provider.'
+  - type: input
+    id: resource
+    attributes:
+      label: Resource name
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What needs to change?
+      description: Describe the address, service hours, access requirement, closure, or missing resource.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+      description: Prefer the provider's current website.
+    validations:
+      required: true

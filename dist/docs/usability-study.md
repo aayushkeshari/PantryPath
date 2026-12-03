@@ -6,19 +6,19 @@ Status: prepared for use; **no participant sessions have been conducted or resul
 
 Invite 3–5 classmates to evaluate the interface. Participants do not need to have experienced food insecurity. Do not ask about income, benefits, immigration status, medical conditions, or personal food access. Use the fictional task scenarios below. Participation should be voluntary; stop or skip any question on request. Use anonymous identifiers P1–P5. Ask permission before recording audio or video; written anonymous notes are sufficient.
 
-Opening script: “I’m testing an interface, not you. This is a class prototype with fictional food-support resources. Please think aloud as you work. There are no real bookings or reports. You may skip a task or stop at any time. Is it okay if I take anonymous notes about the interface?”
+Opening script: “I’m testing an interface, not you. This is a class prototype with source-linked local food-support resources. Please think aloud as you work. There are no real bookings or reports. You may skip a task or stop at any time. Is it okay if I take anonymous notes about the interface?”
 
 ## Tasks
 
-1. You are near UC, need groceries, do not have ID with you, and prefer a step-free entrance. Find an option within one mile. Name the resource and explain why it fits.
+1. You are near UC, need groceries, do not have ID with you, and prefer a step-free entrance. Find an option with published no-ID and accessible-route information. Check the source and explain any access instructions. Name the resource and explain why it fits.
 2. Compare two suitable resources and explain one difference that could affect your choice.
 3. Find what you need to bring and whether visiting reserves food. Expected understanding: a plan is a personal reminder, not a booking.
 4. Plan a future visit during opening hours. First try 11 pm, explain the feedback, and then choose a valid time.
 5. Add “Bring a water bottle” to the checklist, mark one item complete, and reload the page. Explain what remained saved.
 6. Save a place, find it again, remove it, and use Undo.
-7. Find real local assistance and explain the difference between the sample directory and the official links.
+7. Find a directory-only lead and explain what is unconfirmed. Open an original source, then find a regional directory for additional options.
 
-Allow up to three minutes per task. Do not give directions unless the participant is stuck; record each hint. Use the nearest future weekday and check the sample schedule rather than prescribing an expired date.
+Allow up to three minutes per task. Do not give directions unless the participant is stuck; record each hint. Use the nearest future weekday and check the current published schedule rather than prescribing an expired date.
 
 ## Record for each participant
 
