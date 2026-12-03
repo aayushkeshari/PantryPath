@@ -154,10 +154,10 @@ The [three-minute video](demo.mp4) uses actual screenshots of the working interf
 
 The public site includes the prototype, this report, screenshots, design diagrams, video, transcript, study kit, source catalogue and [source download](PantryPath-source.zip). The repository contains source, tests, generation scripts, research notes and the deployment workflow.
 
-## AI assistance and reflection
+## Reflection
 
-OpenAI ChatGPT/Codex assisted with concept development, design alternatives, interface copy, implementation, public-source research, source reconciliation, tests, browser checks, screenshots, documentation and video assembly. The earlier version used sample data; this version replaces it with linked real resources and makes uncertainty visible. Generated summaries still need periodic human review against providers' current information.
+Working on PantryPath made food insecurity feel much closer to home. As a student at UC, I kept thinking about how someone could sit beside me in class, work through the same assignments, and still be unsure where their next meal would come from. That possibility is difficult to sit with. No one should have to carry that worry alone or feel ashamed of needing help.
 
-The student should review the application and source material, run the participant study if required, and describe their actual review, changes and findings in the final class submission. Student review and participant testing are not represented as completed without evidence. No invented interviews, testimonials or impact measurements are included.
+Replacing the example listings with real Cincinnati resources gave this project a different weight. Behind each address is a place someone might turn to on a difficult day. An unclear requirement or an outdated schedule could mean a wasted bus ride, a closed door, and the disappointment of having to start again. Thinking about that helped me understand why small interface decisions matter. Clear information, welcoming language, and an understandable next step can show respect for someone who may already be exhausted.
 
-The main design lesson is that useful food-support information must communicate uncertainty as well as facts. A result count and a working visit planner are insufficient if they make a stale address, unknown appointment rule or recurring date look certain. The next development priorities are provider-maintained updates, a documented review cadence and actual usability sessions.
+I wanted PantryPath to be a place where someone could look for support without feeling judged or having to explain their circumstances. There is still more work to do, especially in keeping information current and learning from the people who would use it. My hope is that it can make finding help feel a little less overwhelming. If it helps someone find a meal and face the next day with one less worry, that would give this project meaning far beyond a grade.

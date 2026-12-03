@@ -66,4 +66,4 @@ The video generator uses FFmpeg and DejaVu Sans fonts; `PANTRYPATH_FONT_REGULAR`
 
 ## Project evidence and AI use
 
-The report explains food insecurity, the design hypothesis, alternatives, interaction decisions, screenshots, technical checks, limitations and AI assistance. OpenAI ChatGPT/Codex assisted with research, design, implementation, tests, documentation, browser checks and video assembly. Student review or human usability sessions are not represented as completed without evidence. No measured reduction in hunger is claimed.
+The report explains food insecurity, the design hypothesis, alternatives, interaction decisions, screenshots, technical checks and limitations, and closes with a personal reflection. OpenAI ChatGPT/Codex assisted with research, design, implementation, tests, documentation, browser checks and video assembly. Student review or human usability sessions are not represented as completed without evidence. No measured reduction in hunger is claimed.
