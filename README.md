@@ -4,11 +4,11 @@ A responsive food-support finder and personal visit planner for college students
 
 **UI Project 3 · Aayush Keshari · Individual project**
 
-Live prototype: https://pantrypath-aayush.realgiant9.chatgpt.site
+Live prototype: https://aayushkeshari.github.io/PantryPath/
 
-Documentation: https://pantrypath-aayush.realgiant9.chatgpt.site/project
+Documentation: https://aayushkeshari.github.io/PantryPath/project.html
 
-[Project report](dist/docs/project-report.md) · [Demo video](dist/docs/demo.mp4) · [Narration script](dist/docs/demo-transcript.md) · [Study kit](dist/docs/usability-study.md)
+[Project report](https://aayushkeshari.github.io/PantryPath/project.html) · [Demo video](https://aayushkeshari.github.io/PantryPath/docs/demo.mp4) · [Narration script](https://aayushkeshari.github.io/PantryPath/docs/demo-transcript.md) · [Study kit](https://aayushkeshari.github.io/PantryPath/docs/usability-study.md) · [Source download](https://aayushkeshari.github.io/PantryPath/docs/PantryPath-source.zip)
 
 ![PantryPath desktop interface](dist/docs/screenshots/01-find.jpg)
 
@@ -76,7 +76,7 @@ npm test
 
 ## Deployment
 
-This is a static application. Publish the contents of `dist/` to a static host. Hash navigation avoids route fallback requirements. The `.openai/hosting.json` manifest records the current Sites hosting configuration. The source is synchronized with the Site's source repository.
+GitHub Pages publishes the contents of `dist/` at `https://aayushkeshari.github.io/PantryPath/`. The documentation, screenshots, demo video, transcript, study kit, and source download are served from the same site. Relative asset paths and hash navigation support the `/PantryPath/` project path without a build step or route fallback. The documentation entry point is `project.html`.
 
 ## GitHub automation
 

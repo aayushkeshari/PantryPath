@@ -8,7 +8,7 @@ PantryPath is a publicly hosted, interactive web prototype that helps college st
 
 The completed prototype supports a continuous journey: find relevant food support, compare options, inspect access requirements, save a place, choose a suitable visit time, and manage a personal checklist. It is usable without registration and stores personal plans only in the browser.
 
-**Prototype:** [Open PantryPath](https://pantrypath-aayush.realgiant9.chatgpt.site)
+**Prototype:** [Open PantryPath](https://aayushkeshari.github.io/PantryPath/)
 
 **Scope:** The eight resource listings are fictional examples. This is an interface evaluation artifact, not a live service directory, food-reservation system, or verified referral service.
 
