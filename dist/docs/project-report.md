@@ -142,12 +142,6 @@ The application uses static HTML, CSS and JavaScript modules, with no runtime pa
 | Scheduling | Monthly dates, closures, appointments and last-admission rules need distinct treatment | Added date-aware rules, expiry, confirmation reminders and regression tests |
 | Coverage | Large result sets and rotating services require clearer navigation | Added pagination, six service categories, ZIP/area search and maintained regional links |
 
-## Participant evaluation plan
-
-**No human participant sessions or outcomes have been recorded.** A ready-to-use [study kit](usability-study.md) includes tasks, consent wording, anonymous observation tables and closing questions. Invite three to five classmates, avoid asking about their personal food insecurity, and ask them to think aloud as they find a resource, inspect a source, compare requirements, save a plan and distinguish unknown from closed hours.
-
-Record actual completion, confusion, hints and feedback. Revise the interface from observations and repeat affected tasks. A small convenience sample can identify usability issues; it cannot establish reduced hunger. Do not replace missing evidence with invented participant quotes or success rates.
-
 ## Demo and deliverables
 
 The [three-minute video](demo.mp4) uses actual screenshots of the working interface, with burned-in captions and a matching [caption file](demo.vtt). It is a guided capture-based walkthrough, not a continuous recording. It has no audio; the [transcript and narration script](demo-transcript.md) can support a student-recorded voiceover.
