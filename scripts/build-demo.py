@@ -2,43 +2,7 @@ from pathlib import Path
 import subprocess,textwrap,tempfile,os
 ROOT=Path(__file__).resolve().parents[1]
 D=ROOT/'dist/docs';tmp=Path(tempfile.mkdtemp(prefix='pantrypath-video-'))
-scenes=[
-('01-find.jpg','A clearer next step',
- 'PantryPath helps college students explore food support near UC and prepare for a visit, without creating an account.',
- 'The problem is food insecurity. The interface addresses one part of it: finding a suitable resource and understanding the next step.'),
-('02-filters.jpg','Find support that fits',
- 'Choose groceries, then combine no-ID, step-free, and distance filters. The list updates immediately and shows how many options match.',
- 'Here, two sample resources are within one mile of UC. You can also filter by weekday and arrival time, or reset everything.'),
-('03-compare.jpg','Make the differences visible',
- 'Select two or three resources to compare them. Consistent rows put distance, documents, access, and opening hours side by side.',
- 'This reduces the need to remember details across screens. The comparison uses labeled table headers and can scroll on a small screen.'),
-('04-details.jpg','Know what to expect',
- 'The detail view explains who can visit, what to bring, the food offered, and the arrival process. Weekly hours stay nearby.',
- 'Sample update dates illustrate information freshness. The listing is clearly fictional, and official assistance links are kept separate from the examples.'),
-('05-plan.jpg','Make a personal visit plan',
- 'Choose a future date and arrival time. PantryPath suggests the next opening and prepares a checklist from the resource requirements.',
- 'The form makes the limit clear: this is a personal plan. It does not reserve food, book an appointment, or contact a provider.'),
-('06-validation.jpg','Prevent an unsuccessful visit',
- 'Trying to arrive at eleven at night produces an opening-hours error. The message tells you the available interval so you can correct it.',
- 'Past dates, impossible dates, and duplicate plans are also rejected. These checks help make feedback specific and recovery straightforward.'),
-('07-checklist.jpg','Prepare at your own pace',
- 'My visits holds the saved plan and checklist. Add a water bottle, check off a task, and see the completion indicator update.',
- 'The plan, notes, and checked items remain after reloading. You can edit the time, print the plan, export a calendar event, or undo removal.'),
-('08-saved.jpg','Keep useful options close',
- 'The heart control creates a shortlist in Saved places. The same card structure makes a saved resource easy to recognize and reopen.',
- 'Saved places and visit plans stay in this browser. No registration is required, and a removal can be undone immediately.'),
-('09-help.jpg','Set honest expectations',
- 'The guide explains the journey and links to official UC Bearcats Pantry and Freestore Foodbank websites for real food assistance.',
- 'All directory records are sample data. Issue notes are saved locally, not sent. Users can export or clear their local information.'),
-('10-mobile.jpg','Designed for a smaller screen',
- 'At a 390-pixel viewport, the layout becomes a single column. All four main tabs remain visible, with labeled controls and clear focus styles.',
- 'The first mobile check revealed hidden navigation tabs. Revising the navigation removed that barrier without changing the core journey.'),
-('11-mobile-plan.jpg','A checklist that travels with you',
- 'The mobile visit screen keeps the date, preparation steps, and progress together. Labels communicate completion as well as the green progress bar.',
- 'The prototype includes keyboard dialog controls and reduced-motion styling. Broader assistive-technology and physical-device testing remain future work.'),
-('01-find.jpg','What the project demonstrates',
- 'Eighteen automated logic tests passed, and the main journey was exercised in the browser. These are development checks, not participant research.',
- 'The project report includes screenshots, design alternatives, AI disclosure, and a blank study kit. Real classmates are still needed to evaluate usability.')]
+scenes=[('01-find.jpg', 'Food support across Cincinnati', 'PantryPath now brings together 116 real resource and program records: pantries, community meals, distributions, delivery and everyday support.', 'Every listing links to a public source. Coverage focuses on Cincinnati and Hamilton County, with selected nearby services and regional directories.'), ('02-filters.jpg', 'Find support that fits', 'Choose groceries, then use the no-ID and accessible-route filters. Only explicitly published information satisfies an access filter.', 'Search also accepts a neighborhood, ZIP code or organization. Unknown information stays unknown, and filters can be reset at any time.'), ('03-compare.jpg', 'Make the differences visible', 'Select two or three resources to compare requirements, addresses, appointment rules, access information and published hours.', 'This comparison makes unknown details visible. It helps identify what to ask a provider before making a trip.'), ('04-details.jpg', 'Check the original source', 'The CAIN listing includes its real address, phone, provider website and directions. Access instructions explain the alternative route around lobby stairs.', 'Source links and online review dates make the evidence inspectable. Online review is not phone verification or a guarantee of available food.'), ('05-plan.jpg', 'Make a personal plan', 'The plan form suggests a time within complete published hours and builds a checklist from the resource requirements.', 'This is your personal reminder. It never books an appointment, reserves food or sends information to a provider.'), ('06-validation.jpg', 'Catch a timing mistake', 'An eleven-at-night arrival produces specific feedback because it falls outside the published interval. A valid future time can then be chosen.', 'Monthly dates, holiday exceptions, seasonal cutoffs and expiry are handled separately. Unknown schedules allow clearly described contact reminders.'), ('07-checklist.jpg', 'Prepare at your own pace', 'My visits holds the plan, notes and an editable checklist. Add an item, check off a task, and see the completion count update.', 'The checklist survives a reload. Users can edit the plan, print it, download a calendar event or undo a removal.'), ('08-saved.jpg', 'Keep useful options close', 'Saved places provides a shortlist of real providers. A familiar card opens the details, contact links and original sources again.', 'No registration is required. Plans and saved resources stay in this browser, with export and deletion controls in the guide.'), ('09-help.jpg', 'Find additional support', 'The guide connects users to 211, Freestore Foodbank, Hamilton County, the library and other maintained regional resources.', 'The catalogue is broad but not exhaustive. Directory-only leads are unconfirmed, and providers should be contacted before travelling.'), ('10-mobile.jpg', 'Use the directory on a phone', 'At a 390-pixel viewport, the directory uses a single column and retains labeled navigation, filters and resource actions.', 'Semantic controls, visible focus styles and reduced-motion CSS support accessibility. A comprehensive assistive-technology audit remains future work.'), ('11-mobile-plan.jpg', 'Take a checklist with you', 'The mobile visit screen keeps the date and preparation steps together. Text communicates progress in addition to the progress bar.', 'Directions open an external map. PantryPath does not invent walking times, bus routes, food stock or eligibility decisions.'), ('12-documentation.jpg', 'Evidence and next steps', 'Thirty automated checks passed. Browser walkthroughs exercise the main journey, while the report documents design decisions, sources and limits.', 'These are development checks, not participant research. A blank study kit supports real usability sessions, and AI assistance is disclosed.')]
 font=os.environ.get('PANTRYPATH_FONT_REGULAR','/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf');bold=os.environ.get('PANTRYPATH_FONT_BOLD','/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf')
 vtt=['WEBVTT',''];trans=['# PantryPath — demo transcript and narration script','','Duration: 3 minutes. The delivered MP4 uses actual browser captures and burned-in captions. It has no audio. These paragraphs may be read for a student-recorded narration.','','The video is a guided capture-based walkthrough, not a continuous real-time screen recording.','']
 def stamp(t):return f'{int(t//3600):02d}:{int(t//60)%60:02d}:{int(t)%60:02d}.{int(t%1*1000):03d}'

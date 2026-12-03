@@ -4,74 +4,74 @@ Duration: 3 minutes. The delivered MP4 uses actual browser captures and burned-i
 
 The video is a guided capture-based walkthrough, not a continuous real-time screen recording.
 
-## 00:00 — A clearer next step
+## 00:00 — Food support across Cincinnati
 
-PantryPath helps college students explore food support near UC and prepare for a visit, without creating an account.
+PantryPath now brings together 116 real resource and program records: pantries, community meals, distributions, delivery and everyday support.
 
-The problem is food insecurity. The interface addresses one part of it: finding a suitable resource and understanding the next step.
+Every listing links to a public source. Coverage focuses on Cincinnati and Hamilton County, with selected nearby services and regional directories.
 
 ## 00:15 — Find support that fits
 
-Choose groceries, then combine no-ID, step-free, and distance filters. The list updates immediately and shows how many options match.
+Choose groceries, then use the no-ID and accessible-route filters. Only explicitly published information satisfies an access filter.
 
-Here, two sample resources are within one mile of UC. You can also filter by weekday and arrival time, or reset everything.
+Search also accepts a neighborhood, ZIP code or organization. Unknown information stays unknown, and filters can be reset at any time.
 
 ## 00:30 — Make the differences visible
 
-Select two or three resources to compare them. Consistent rows put distance, documents, access, and opening hours side by side.
+Select two or three resources to compare requirements, addresses, appointment rules, access information and published hours.
 
-This reduces the need to remember details across screens. The comparison uses labeled table headers and can scroll on a small screen.
+This comparison makes unknown details visible. It helps identify what to ask a provider before making a trip.
 
-## 00:45 — Know what to expect
+## 00:45 — Check the original source
 
-The detail view explains who can visit, what to bring, the food offered, and the arrival process. Weekly hours stay nearby.
+The CAIN listing includes its real address, phone, provider website and directions. Access instructions explain the alternative route around lobby stairs.
 
-Sample update dates illustrate information freshness. The listing is clearly fictional, and official assistance links are kept separate from the examples.
+Source links and online review dates make the evidence inspectable. Online review is not phone verification or a guarantee of available food.
 
-## 01:00 — Make a personal visit plan
+## 01:00 — Make a personal plan
 
-Choose a future date and arrival time. PantryPath suggests the next opening and prepares a checklist from the resource requirements.
+The plan form suggests a time within complete published hours and builds a checklist from the resource requirements.
 
-The form makes the limit clear: this is a personal plan. It does not reserve food, book an appointment, or contact a provider.
+This is your personal reminder. It never books an appointment, reserves food or sends information to a provider.
 
-## 01:15 — Prevent an unsuccessful visit
+## 01:15 — Catch a timing mistake
 
-Trying to arrive at eleven at night produces an opening-hours error. The message tells you the available interval so you can correct it.
+An eleven-at-night arrival produces specific feedback because it falls outside the published interval. A valid future time can then be chosen.
 
-Past dates, impossible dates, and duplicate plans are also rejected. These checks help make feedback specific and recovery straightforward.
+Monthly dates, holiday exceptions, seasonal cutoffs and expiry are handled separately. Unknown schedules allow clearly described contact reminders.
 
 ## 01:30 — Prepare at your own pace
 
-My visits holds the saved plan and checklist. Add a water bottle, check off a task, and see the completion indicator update.
+My visits holds the plan, notes and an editable checklist. Add an item, check off a task, and see the completion count update.
 
-The plan, notes, and checked items remain after reloading. You can edit the time, print the plan, export a calendar event, or undo removal.
+The checklist survives a reload. Users can edit the plan, print it, download a calendar event or undo a removal.
 
 ## 01:45 — Keep useful options close
 
-The heart control creates a shortlist in Saved places. The same card structure makes a saved resource easy to recognize and reopen.
+Saved places provides a shortlist of real providers. A familiar card opens the details, contact links and original sources again.
 
-Saved places and visit plans stay in this browser. No registration is required, and a removal can be undone immediately.
+No registration is required. Plans and saved resources stay in this browser, with export and deletion controls in the guide.
 
-## 02:00 — Set honest expectations
+## 02:00 — Find additional support
 
-The guide explains the journey and links to official UC Bearcats Pantry and Freestore Foodbank websites for real food assistance.
+The guide connects users to 211, Freestore Foodbank, Hamilton County, the library and other maintained regional resources.
 
-All directory records are sample data. Issue notes are saved locally, not sent. Users can export or clear their local information.
+The catalogue is broad but not exhaustive. Directory-only leads are unconfirmed, and providers should be contacted before travelling.
 
-## 02:15 — Designed for a smaller screen
+## 02:15 — Use the directory on a phone
 
-At a 390-pixel viewport, the layout becomes a single column. All four main tabs remain visible, with labeled controls and clear focus styles.
+At a 390-pixel viewport, the directory uses a single column and retains labeled navigation, filters and resource actions.
 
-The first mobile check revealed hidden navigation tabs. Revising the navigation removed that barrier without changing the core journey.
+Semantic controls, visible focus styles and reduced-motion CSS support accessibility. A comprehensive assistive-technology audit remains future work.
 
-## 02:30 — A checklist that travels with you
+## 02:30 — Take a checklist with you
 
-The mobile visit screen keeps the date, preparation steps, and progress together. Labels communicate completion as well as the green progress bar.
+The mobile visit screen keeps the date and preparation steps together. Text communicates progress in addition to the progress bar.
 
-The prototype includes keyboard dialog controls and reduced-motion styling. Broader assistive-technology and physical-device testing remain future work.
+Directions open an external map. PantryPath does not invent walking times, bus routes, food stock or eligibility decisions.
 
-## 02:45 — What the project demonstrates
+## 02:45 — Evidence and next steps
 
-Eighteen automated logic tests passed, and the main journey was exercised in the browser. These are development checks, not participant research.
+Thirty automated checks passed. Browser walkthroughs exercise the main journey, while the report documents design decisions, sources and limits.
 
-The project report includes screenshots, design alternatives, AI disclosure, and a blank study kit. Real classmates are still needed to evaluate usability.
+These are development checks, not participant research. A blank study kit supports real usability sessions, and AI assistance is disclosed.
